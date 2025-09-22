@@ -4,6 +4,7 @@
 #addin nuget:?package=Cake.Json&version=7.0.1
 #addin nuget:?package=Newtonsoft.Json&version=13.0.3
 
+const string DOORSTEP_RELEASE = "ci";
 const string DOORSTOP_VER = "4.4.1";
 
 var target = Argument("target", "Build");
@@ -106,9 +107,9 @@ Task("DownloadDoorstop")
     var doorstopMacPath = doorstopPath + File("doorstop_macos.zip");
     CreateDirectory(doorstopPath);
 
-    DownloadFile($"https://github.com/NeighTools/UnityDoorstop/releases/download/v{DOORSTOP_VER}/doorstop_win_release_{DOORSTOP_VER}.zip", doorstopWinPath);
-    DownloadFile($"https://github.com/NeighTools/UnityDoorstop/releases/download/v{DOORSTOP_VER}/doorstop_linux_release_{DOORSTOP_VER}.zip", doorstopLinuxPath);
-    DownloadFile($"https://github.com/NeighTools/UnityDoorstop/releases/download/v{DOORSTOP_VER}/doorstop_macos_release_{DOORSTOP_VER}.zip", doorstopMacPath);
+    DownloadFile($"https://github.com/NeighTools/UnityDoorstop/releases/download/{DOORSTEP_RELEASE}/doorstop_win_release_{DOORSTOP_VER}.zip", doorstopWinPath);
+    DownloadFile($"https://github.com/NeighTools/UnityDoorstop/releases/download/{DOORSTEP_RELEASE}/doorstop_linux_verbose_{DOORSTOP_VER}.zip", doorstopLinuxPath);
+    DownloadFile($"https://github.com/NeighTools/UnityDoorstop/releases/download/{DOORSTEP_RELEASE}/doorstop_macos_verbose_{DOORSTOP_VER}.zip", doorstopMacPath);
 
     Information("Extracting Doorstop");
     ZipUncompress(doorstopWinPath, doorstopPath + Directory("win"));
@@ -163,7 +164,7 @@ Task("MakeDist")
     PackageBepin("win", "x86", "winhttp.dll", "doorstop_config.ini");
     PackageBepin("linux", "x64", "libdoorstop.so", "run_bepinex.sh", true);
     PackageBepin("linux", "x86", "libdoorstop.so", "run_bepinex.sh", true);
-    PackageBepin("macos", "x64", "libdoorstop.dylib", "run_bepinex.sh", true);
+    PackageBepin("macos", "universal", "libdoorstop.dylib", "run_bepinex.sh", true);
     CopyFileToDirectory(File("./bin/patcher/BepInEx.Patcher.exe"), distPatcherDir);
 });
 
